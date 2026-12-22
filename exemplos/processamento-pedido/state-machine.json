@@ -1,0 +1,32 @@
+{
+  "Comment": "Valida um pedido e decide se deve ser processado",
+  "StartAt": "ValidarPedido",
+  "States": {
+    "ValidarPedido": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:REGION:ACCOUNT:function:valida-pedido",
+      "Next": "PedidoValido?"
+    },
+    "PedidoValido?": {
+      "Type": "Choice",
+      "Choices": [
+        {
+          "Variable": "$.valido",
+          "BooleanEquals": true,
+          "Next": "ProcessarPagamento"
+        }
+      ],
+      "Default": "PedidoInvalido"
+    },
+    "ProcessarPagamento": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:REGION:ACCOUNT:function:processa-pagamento",
+      "End": true
+    },
+    "PedidoInvalido": {
+      "Type": "Fail",
+      "Error": "PedidoInvalido",
+      "Cause": "Dados do pedido inválidos"
+    }
+  }
+}

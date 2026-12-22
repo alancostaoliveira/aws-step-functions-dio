@@ -1,0 +1,18 @@
+{
+  "Comment": "Invoca uma função Lambda com a integração otimizada",
+  "StartAt": "InvocarLambda",
+  "States": {
+    "InvocarLambda": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "arn:aws:lambda:REGION:ACCOUNT:function:minha-funcao",
+        "Payload.$": "$"
+      },
+      "ResultSelector": {
+        "resultado.$": "$.Payload"
+      },
+      "End": true
+    }
+  }
+}
