@@ -1,0 +1,11 @@
+{
+  "Comment": "Hello World simples",
+  "StartAt": "HelloWorld",
+  "States": {
+    "HelloWorld": {
+      "Type": "Pass",
+      "Result": "Olá, AWS Step Functions!",
+      "End": true
+    }
+  }
+}
